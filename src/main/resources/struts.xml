@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- Enable dynamic method invocation and dev mode if needed -->
+    <constant name="struts.devMode" value="false" />
+    <constant name="struts.enable.DynamicMethodInvocation" value="false" />
+
+    <package name="apex-gateway" namespace="/" extends="struts-default">
+
+        <!-- Default action mapping -->
+        <default-action-ref name="loginView" />
+
+        <!-- Static View Forwarders -->
+        <action name="loginView">
+            <result>/login.jsp</result>
+        </action>
+
+        <!-- Authentication Actions -->
+        <action name="login" class="com.apex.gateway.action.LoginAction">
+            <result name="success" type="redirectAction">dashboard</result>
+            <result name="input">/login.jsp</result>
+            <result name="error">/login.jsp</result>
+        </action>
+
+        <action name="logout" class="com.apex.gateway.action.LogoutAction">
+            <result name="success" type="redirect">login.jsp</result>
+        </action>
+
+        <!-- Dashboard Action -->
+        <action name="dashboard" class="com.apex.gateway.action.DashboardAction">
+            <result name="success">/dashboard.jsp</result>
+            <result name="login">/login.jsp</result>
+        </action>
+
+        <!-- Payment Flow Actions -->
+        <action name="paymentForm" class="com.apex.gateway.action.PaymentAction" method="input">
+            <result name="input">/payment.jsp</result>
+            <result name="login">/login.jsp</result>
+        </action>
+
+        <action name="processPayment" class="com.apex.gateway.action.PaymentAction">
+            <result name="success">/success.jsp</result>
+            <result name="error">/payment.jsp</result>
+            <result name="input">/payment.jsp</result>
+            <result name="login">/login.jsp</result>
+        </action>
+
+        <!-- Transaction History Action -->
+        <action name="history" class="com.apex.gateway.action.TransactionHistoryAction">
+            <result name="success">/history.jsp</result>
+            <result name="login">/login.jsp</result>
+        </action>
+
+    </package>
+</struts>
